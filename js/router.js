@@ -19,6 +19,19 @@ class Router {
         this.navigate(hash, false);
     }
 
+    hideOverlaySections() {
+        ['questionBankSection', 'assignmentSection', 'seminarSection', 'reportSection'].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.style.display = 'none';
+        });
+
+        // Close mobile drawer if open
+        const sidebar = document.querySelector('.sidebar');
+        const overlay = document.getElementById('sidebarOverlay');
+        if (sidebar) sidebar.classList.remove('active');
+        if (overlay) overlay.classList.remove('active');
+    }
+
     navigate(route, updateHash = true) {
         this.currentRoute = route;
 
@@ -28,6 +41,9 @@ class Router {
 
         // Ensure HandoutLoader is up to date (fix for cross-module switching)
         if (typeof HandoutLoader !== 'undefined') HandoutLoader.init();
+
+        // Hide any open overlay sections (Question Bank, Assignments, Seminars, Reports)
+        this.hideOverlaySections();
 
         // Get screen elements
         const welcomeScreen = document.getElementById('welcomeScreen');
@@ -45,11 +61,19 @@ class Router {
         if (topicContent) topicContent.style.display = 'none';
 
         if (route === '' || route === 'home') {
-            welcomeScreen.style.display = 'block';
+            if (welcomeScreen) welcomeScreen.style.display = 'block';
+            if (window.appInstance && typeof window.appInstance.renderHomeModules === 'function') {
+                window.appInstance.renderHomeModules();
+            }
+            window.scrollTo({ top: 0, behavior: 'auto' });
         } else if (route === 'final-exam') {
-            // ... (Exam logic remains the same)
             // Show topic content container but hide tabs (special mode)
             if (topicContent) topicContent.style.display = 'block';
+
+            const trail = document.getElementById('topicBreadcrumbTrail');
+            if (trail) {
+                trail.innerHTML = `<a href="#home"><i class="fas fa-home"></i> Home</a> <span class="breadcrumb-sep">/</span> <span class="breadcrumb-current">Final Assessment</span>`;
+            }
 
             // Explicitly hide Story Section
             const storySection = document.getElementById('storySection');
@@ -77,23 +101,38 @@ class Router {
                     quizPanel.innerHTML = window.quizSystem.loadQuiz('final-exam');
                 }
             }
+            window.scrollTo({ top: 0, behavior: 'auto' });
         } else if (route.startsWith('module-')) {
-            moduleOverview.style.display = 'block'; // Only show overview
+            if (moduleOverview) moduleOverview.style.display = 'block'; // Only show overview
             const moduleId = route.split('-')[1];
             this.loadModule(moduleId);
         } else {
             // Standard topic view
             if (topicContent) topicContent.style.display = 'block'; // Show content
+            const handoutPanel = document.getElementById('handout');
+            if (handoutPanel) handoutPanel.style.display = 'block'; // Restore if coming from final-exam
             const contentTabs = document.querySelector('.content-tabs');
             if (contentTabs) contentTabs.style.display = 'flex'; // Restore tabs if they exist
             this.loadTopic(route);
         }
 
-        // Update active state in sidebar
+        // Update active state in sidebar (Home + topics)
+        const homeBtn = document.getElementById('sidebarHomeBtn');
+        if (homeBtn) {
+            homeBtn.classList.toggle('active', route === '' || route === 'home');
+        }
+
         document.querySelectorAll('.topic-link').forEach(link => {
             link.classList.remove('active');
             if (link.getAttribute('data-topic') === route) {
                 link.classList.add('active');
+                const parentList = link.closest('.topic-list');
+                if (parentList) {
+                    parentList.classList.remove('collapsed');
+                    const icon = parentList.previousElementSibling && parentList.previousElementSibling.querySelector('.toggle-icon');
+                    if (icon) icon.classList.remove('rotated');
+                }
+                link.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
             }
         });
     }
@@ -102,6 +141,7 @@ class Router {
         // Try to find topic in comprehensive structure first (primary source)
         let topic = null;
         let moduleTitle = "";
+        let moduleId = "";
 
         if (typeof comprehensiveCourseStructure !== 'undefined') {
             for (const module of comprehensiveCourseStructure.modules) {
@@ -109,6 +149,7 @@ class Router {
                 if (found) {
                     topic = found;
                     moduleTitle = module.title;
+                    moduleId = module.id;
                     break;
                 }
             }
@@ -135,6 +176,15 @@ class Router {
             };
         } else if (legacyTopic) {
             topic = legacyTopic;
+        }
+
+        // Update Breadcrumb Trail
+        const trail = document.getElementById('topicBreadcrumbTrail');
+        if (trail) {
+            const modLink = moduleId
+                ? `<a href="#module-${moduleId}">${moduleTitle}</a> <span class="breadcrumb-sep">/</span> `
+                : '';
+            trail.innerHTML = `<a href="#home"><i class="fas fa-home"></i> Home</a> <span class="breadcrumb-sep">/</span> ${modLink}<span class="breadcrumb-current">${topic.title || topicId}</span>`;
         }
 
         // Story feature removed
@@ -361,7 +411,7 @@ class Router {
         if (typeof comprehensiveCourseStructure !== 'undefined') {
             for (const module of comprehensiveCourseStructure.modules) {
                 for (const topic of module.topics) {
-                    allTopics.push(topic.id);
+                    if (!topic.isActivity) allTopics.push(topic.id);
                 }
             }
         } else {
@@ -419,14 +469,30 @@ class Router {
         const data = moduleSystem.getModuleContent(moduleId);
         if (!data) return;
 
-        // Find module title
+        // Find module title & topics
         let moduleTitle = "Module";
+        let moduleObj = null;
         if (typeof comprehensiveCourseStructure !== 'undefined') {
-            const mod = comprehensiveCourseStructure.modules.find(m => m.id == moduleId);
-            if (mod) moduleTitle = mod.title;
+            moduleObj = comprehensiveCourseStructure.modules.find(m => m.id == moduleId);
+            if (moduleObj) moduleTitle = moduleObj.title;
         }
 
         document.getElementById('moduleTitleDisplay').innerText = moduleTitle;
+        const breadcrumbTitle = document.getElementById('moduleBreadcrumbTitle');
+        if (breadcrumbTitle) breadcrumbTitle.innerText = moduleTitle;
+
+        const topicsGrid = document.getElementById('moduleTopicsGrid');
+        if (topicsGrid && moduleObj) {
+            topicsGrid.innerHTML = moduleObj.topics
+                .filter(t => !t.isActivity)
+                .map(t => {
+                    const done = typeof progressTracker !== 'undefined' && progressTracker.isComplete(t.id);
+                    return `<a href="#${t.id}" class="module-topic-pill ${done ? 'completed' : ''}">
+                        <span>${t.title}</span>
+                        <i class="fas ${done ? 'fa-check-circle' : 'fa-arrow-right'}" style="color:${done ? '#16a34a' : '#64748b'};"></i>
+                    </a>`;
+                }).join('');
+        }
 
         // Helper to populate lists
         const populate = (id, items) => {

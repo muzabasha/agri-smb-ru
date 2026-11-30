@@ -9,6 +9,9 @@ class App {
         // Build sidebar navigation
         this.buildNavigation();
 
+        // Populate Home Page Module Directory
+        this.renderHomeModules();
+
         // Setup theme toggle
         this.setupThemeToggle();
 
@@ -21,12 +24,31 @@ class App {
         // Setup Mobile Menu
         this.setupMobileMenu();
 
+        // Setup Back-to-Top button
+        this.setupBackToTop();
+
         // Log initialization
         console.log('🌾 Agri-LMS initialized successfully!');
     }
 
     buildNavigation() {
         const navContainer = document.getElementById('courseNav');
+        if (!navContainer) return;
+
+        // Top controls: Home link + Topic search
+        const topControls = document.createElement('div');
+        topControls.className = 'sidebar-top-controls';
+        topControls.innerHTML = `
+            <a href="#home" id="sidebarHomeBtn" class="sidebar-home-btn">
+                <i class="fas fa-home"></i>
+                <span>Home / Dashboard</span>
+            </a>
+            <div class="sidebar-search-wrap">
+                <i class="fas fa-search"></i>
+                <input type="text" id="sidebarSearchInput" class="sidebar-search-input" placeholder="Search topics & projects..." aria-label="Search topics">
+            </div>
+        `;
+        navContainer.appendChild(topControls);
 
         // Use comprehensive structure if available, otherwise fallback
         const structure = (typeof comprehensiveCourseStructure !== 'undefined')
@@ -45,19 +67,25 @@ class App {
                     <i class="fas ${module.icon || 'fa-book'}"></i>
                     <span>${module.title}</span>
                 </div>
-                <i class="fas fa-chevron-down toggle-icon"></i>
+                <i class="fas fa-chevron-down toggle-icon" title="Expand/Collapse topics"></i>
             `;
-
-                // Module click to navigate to overview
-                moduleHeader.addEventListener('click', () => {
-                    window.location.hash = `module-${module.id}`;
-                    moduleHeader.querySelector('.toggle-icon').classList.add('rotate');
-                });
-
-                moduleDiv.appendChild(moduleHeader);
 
                 const topicList = document.createElement('ul');
                 topicList.className = 'topic-list';
+
+                // Toggle collapse when clicking chevron; navigate to overview when clicking title
+                const toggleIcon = moduleHeader.querySelector('.toggle-icon');
+                toggleIcon.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    topicList.classList.toggle('collapsed');
+                    toggleIcon.classList.toggle('rotated');
+                });
+
+                moduleHeader.addEventListener('click', () => {
+                    window.location.hash = `module-${module.id}`;
+                });
+
+                moduleDiv.appendChild(moduleHeader);
 
                 module.topics.forEach(topic => {
                     if (topic.isActivity) return; // Skip activity markers
@@ -96,9 +124,67 @@ class App {
                 </div>
             `;
             navContainer.appendChild(finalDiv);
+
+            // Wire live sidebar search
+            const searchInput = document.getElementById('sidebarSearchInput');
+            if (searchInput) {
+                searchInput.addEventListener('input', (e) => {
+                    const query = e.target.value.trim().toLowerCase();
+                    navContainer.querySelectorAll('.module-item:not(.final-assessment)').forEach(modItem => {
+                        const list = modItem.querySelector('.topic-list');
+                        const icon = modItem.querySelector('.toggle-icon');
+                        let visibleCount = 0;
+                        modItem.querySelectorAll('.topic-item').forEach(li => {
+                            const text = li.textContent.toLowerCase();
+                            const match = !query || text.includes(query);
+                            li.style.display = match ? '' : 'none';
+                            if (match) visibleCount++;
+                        });
+                        if (query) {
+                            modItem.style.display = visibleCount > 0 ? '' : 'none';
+                            if (list && visibleCount > 0) {
+                                list.classList.remove('collapsed');
+                                if (icon) icon.classList.remove('rotated');
+                            }
+                        } else {
+                            modItem.style.display = '';
+                        }
+                    });
+                });
+            }
         } catch (err) {
             console.error('Error building navigation:', err);
         }
+    }
+
+    renderHomeModules() {
+        const grid = document.getElementById('homeModulesGrid');
+        if (!grid) return;
+
+        const structure = (typeof comprehensiveCourseStructure !== 'undefined')
+            ? comprehensiveCourseStructure
+            : courseContent;
+        if (!structure || !structure.modules) return;
+
+        grid.innerHTML = structure.modules.map(mod => {
+            const topics = mod.topics.filter(t => !t.isActivity);
+            const firstTopic = topics[0];
+            const completedCount = typeof progressTracker !== 'undefined'
+                ? topics.filter(t => progressTracker.isComplete(t.id)).length
+                : 0;
+            return `
+                <div class="home-module-card">
+                    <div>
+                        <h3><i class="fas ${mod.icon || 'fa-book'}"></i> <span>${mod.title}</span></h3>
+                        <div class="home-module-meta">${topics.length} Topics &bull; ${completedCount}/${topics.length} Completed</div>
+                    </div>
+                    <div class="home-module-actions">
+                        <a href="#module-${mod.id}" class="home-mod-btn secondary"><i class="fas fa-info-circle"></i> Overview</a>
+                        ${firstTopic ? `<a href="#${firstTopic.id}" class="home-mod-btn primary"><i class="fas fa-play"></i> Open</a>` : ''}
+                    </div>
+                </div>
+            `;
+        }).join('');
     }
 
     setupThemeToggle() {
@@ -188,7 +274,6 @@ class App {
         const menuBtn = document.getElementById('mobileMenuBtn');
         const sidebar = document.querySelector('.sidebar');
         const overlay = document.getElementById('sidebarOverlay');
-        const navLinks = document.querySelectorAll('.sidebar a'); // Close on link click
 
         if (!menuBtn || !sidebar || !overlay) {
             console.warn("Mobile menu elements not found");
@@ -205,12 +290,23 @@ class App {
             overlay.classList.remove('active');
         });
 
-        // Close sidebar when clicking a nav link (mobile)
-        navLinks.forEach(link => {
-            link.addEventListener('click', () => {
+        // Event delegation: close sidebar when clicking any link or module header inside sidebar
+        sidebar.addEventListener('click', (e) => {
+            if (e.target.closest('a') || (e.target.closest('.clickable-module') && !e.target.closest('.toggle-icon'))) {
                 sidebar.classList.remove('active');
                 overlay.classList.remove('active');
-            });
+            }
+        });
+    }
+
+    setupBackToTop() {
+        const btn = document.getElementById('backToTopBtn');
+        if (!btn) return;
+        window.addEventListener('scroll', () => {
+            btn.classList.toggle('visible', window.scrollY > 300);
+        }, { passive: true });
+        btn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
         });
     }
 

@@ -101,14 +101,22 @@ function toggleQuestionBankSection() {
     const assignSec = document.getElementById('assignmentSection');
     const seminarSec = document.getElementById('seminarSection');
     const reportSec = document.getElementById('reportSection');
+    const topicContent = document.getElementById('topicContent');
+    const moduleOverview = document.getElementById('moduleOverview');
     if (!section) return;
     const isVisible = section.style.display !== 'none';
     if (isVisible) {
-        section.style.display = 'none';
-        if (welcome) welcome.style.display = 'block';
+        if (typeof router !== 'undefined') {
+            router.navigate('home');
+        } else {
+            section.style.display = 'none';
+            if (welcome) welcome.style.display = 'block';
+        }
     } else {
         section.style.display = 'block';
         if (welcome) welcome.style.display = 'none';
+        if (topicContent) topicContent.style.display = 'none';
+        if (moduleOverview) moduleOverview.style.display = 'none';
         if (assignSec) assignSec.style.display = 'none';
         if (seminarSec) seminarSec.style.display = 'none';
         if (reportSec) reportSec.style.display = 'none';

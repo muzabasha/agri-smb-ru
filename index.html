@@ -18,6 +18,7 @@
     <link rel="stylesheet" href="css/assignment-topics.css"> <!-- Assignment Topics styles -->
     <link rel="stylesheet" href="css/ipo-analogies.css"> <!-- IPO Model and Analogies styles -->
     <link rel="stylesheet" href="css/ieee-guide.css"> <!-- Module 5 Project & IEEE Publication Guide styles -->
+    <link rel="stylesheet" href="css/navigation-ux.css"> <!-- Enhanced Home/Topic/Mobile navigation styles -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         /* Initial Loading State */
@@ -141,7 +142,7 @@
                             title="REVA University">
                     </div>
 
-                    <div class="brand-group">
+                    <div class="brand-group clickable-brand" onclick="window.location.hash='#home'" role="button" tabindex="0" title="Go to Home Page">
                         <div class="logo-icon-wrapper">
                             <i class="fas fa-seedling"></i>
                         </div>
@@ -170,9 +171,16 @@
                 </div>
                 <nav class="main-nav">
                     <!-- Mobile Menu Button -->
-                    <button id="mobileMenuBtn" class="mobile-menu-btn" style="display: none;">
+                    <button id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Open course navigation">
                         <i class="fas fa-bars"></i>
                     </button>
+
+                    <a href="#home" id="navHomeBtn"
+                        style="color: white; text-decoration: none; padding: 0.6rem 1.2rem; border-radius: 6px; transition: all 0.3s; display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(255, 255, 255, 0.16); border: 1px solid rgba(255, 255, 255, 0.3); margin-right: 0.5rem;"
+                        onmouseover="this.style.background='rgba(255, 255, 255, 0.28)'"
+                        onmouseout="this.style.background='rgba(255, 255, 255, 0.16)'">
+                        <i class="fas fa-home"></i> Home
+                    </a>
 
                     <a href="learning-hub.html"
                         style="color: white; text-decoration: none; padding: 0.6rem 1.2rem; border-radius: 6px; transition: all 0.3s; display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.2); margin-right: 0.5rem;"
@@ -608,6 +616,13 @@
                             </div>
                         </div>
 
+                        <!-- Course Modules Quick Directory -->
+                        <div id="homeModulesSection" class="home-modules-section">
+                            <h2><i class="fas fa-compass" style="color:#16a34a;"></i> Course Modules &amp; Quick Jump</h2>
+                            <p class="home-modules-subtitle">Jump directly to any module overview or start its first topic</p>
+                            <div id="homeModulesGrid" class="home-modules-grid"></div>
+                        </div>
+
                         <div class="hero-actions">
                             <button class="cta-button btn-pulse" onclick="window.location.hash='#m1-t1'">
                                 Start Learning <i class="fas fa-arrow-right"></i>
@@ -676,9 +691,18 @@
 
                 <!-- Module Overview (New View) -->
                 <div id="moduleOverview" class="module-overview" style="display: none;">
+                    <div class="nav-breadcrumb-bar">
+                        <div class="breadcrumb-trail">
+                            <a href="#home"><i class="fas fa-home"></i> Home</a>
+                            <span class="breadcrumb-sep">/</span>
+                            <span class="breadcrumb-current" id="moduleBreadcrumbTitle">Module Overview</span>
+                        </div>
+                        <a href="#home" class="back-home-pill"><i class="fas fa-arrow-left"></i> Back to Home</a>
+                    </div>
+
                     <div class="module-hero">
                         <h1 id="moduleTitleDisplay">Module Title</h1>
-                        <p class="module-subtitle">Course Syllabus & Resources</p>
+                        <p class="module-subtitle">Course Syllabus &amp; Resources</p>
                     </div>
 
                     <div class="module-grid">
@@ -705,10 +729,21 @@
                             <ul id="moduleYoutube"></ul>
                         </div>
                     </div>
+
+                    <div class="module-topics-section">
+                        <h3><i class="fas fa-list-ul" style="color:#16a34a;"></i> Topics in This Module</h3>
+                        <div id="moduleTopicsGrid" class="module-topics-grid"></div>
+                    </div>
                 </div>
 
                 <!-- Topic Content (will be dynamically loaded) -->
                 <div id="topicContent" class="topic-content" style="display: none;">
+                    <div class="nav-breadcrumb-bar" id="topicBreadcrumbBar">
+                        <div class="breadcrumb-trail" id="topicBreadcrumbTrail">
+                            <a href="#home"><i class="fas fa-home"></i> Home</a>
+                        </div>
+                        <a href="#home" class="back-home-pill"><i class="fas fa-arrow-left"></i> Back to Home</a>
+                    </div>
 
                     <!-- Handout Content -->
                     <div class="handout-content-wrapper">
@@ -723,6 +758,9 @@
                         <button class="nav-btn prev-btn" id="prevBtn">
                             <i class="fas fa-chevron-left"></i> Previous
                         </button>
+                        <button class="nav-btn home-nav-btn" id="bottomHomeBtn" onclick="window.location.hash='#home'">
+                            <i class="fas fa-home"></i> Home
+                        </button>
                         <button class="nav-btn mark-complete-btn" id="markCompleteBtn">
                             <i class="fas fa-check"></i> Mark as Complete
                         </button>
@@ -731,6 +769,9 @@
                         </button>
                     </div>
                 </div>
+                <button id="backToTopBtn" class="back-to-top-btn" title="Back to top" aria-label="Back to top">
+                    <i class="fas fa-arrow-up"></i>
+                </button>
             </main>
         </div>
     </div> <!-- End of app-content -->
