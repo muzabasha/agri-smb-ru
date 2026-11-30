@@ -315,3 +315,134 @@ body.dark-mode .m5-ieee-checklist h4,
 body.dark-mode .m5-ieee-checklist ul {
     color: #fef3c7;
 }
+
+/* ==================== PROJECT RESEARCH DOSSIER (10 SECTIONS) ==================== */
+
+.m5-guide-card.dossier-card {
+    border-top: 5px solid #0f766e;
+    background: linear-gradient(180deg, #f0fdfa 0%, #ffffff 120px);
+}
+
+.m5-tech-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin-bottom: 1.25rem;
+}
+
+.m5-tech-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.4rem 0.85rem;
+    border-radius: 8px;
+    font-size: 0.86rem;
+    font-weight: 600;
+    background: #ccfbf1;
+    color: #115e59;
+    border: 1px solid #99f6e4;
+}
+
+.m5-tech-pill.cat {
+    background: #e0e7ff;
+    color: #3730a3;
+    border-color: #c7d2fe;
+}
+
+.m5-dossier-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+}
+
+.m5-dossier-table th,
+.m5-dossier-table td {
+    border: 1px solid #e2e8f0;
+    padding: 0.65rem 0.8rem;
+    text-align: left;
+    vertical-align: top;
+}
+
+.m5-dossier-table th {
+    background: #f1f5f9;
+    color: #0f172a;
+    font-weight: 700;
+}
+
+.m5-dossier-table tr.total-row td {
+    background: #f8fafc;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.m5-budget-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 1rem;
+    margin-top: 0.5rem;
+}
+
+.m5-gantt-wrap {
+    overflow-x: auto;
+    margin-top: 0.5rem;
+}
+
+.m5-gantt-table {
+    width: 100%;
+    min-width: 640px;
+    border-collapse: collapse;
+    font-size: 0.84rem;
+}
+
+.m5-gantt-table th,
+.m5-gantt-table td {
+    border: 1px solid #e2e8f0;
+    padding: 0.45rem 0.35rem;
+    text-align: center;
+}
+
+.m5-gantt-table th {
+    background: #0f766e;
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.m5-gantt-table td.task-col {
+    text-align: left;
+    padding-left: 0.65rem;
+    font-weight: 600;
+    color: #1e293b;
+    min-width: 190px;
+}
+
+.m5-gantt-cell.active {
+    background: #14b8a6;
+    position: relative;
+}
+
+.m5-gantt-cell.active.o2 { background: #0284c7; }
+.m5-gantt-cell.active.o3 { background: #7c3aed; }
+.m5-gantt-cell.active.o4 { background: #d97706; }
+.m5-gantt-cell.active.pub { background: #1e3a8a; }
+
+body.dark-mode .m5-guide-card.dossier-card {
+    background: linear-gradient(180deg, #134e4a 0%, #1e293b 120px);
+}
+
+body.dark-mode .m5-dossier-table th,
+body.dark-mode .m5-dossier-table tr.total-row td {
+    background: #0f172a;
+    color: #f1f5f9;
+    border-color: #334155;
+}
+
+body.dark-mode .m5-dossier-table td,
+body.dark-mode .m5-gantt-table td {
+    border-color: #334155;
+    color: #cbd5e1;
+}
+
+body.dark-mode .m5-gantt-table td.task-col {
+    color: #f1f5f9;
+}
