@@ -776,76 +776,101 @@ body.dark-mode .plab-link:hover {
 
 /* ---- Toggle button in the header ---- */
 .sidebar-toggle-btn {
-    display: inline-flex;
+    display: inline-flex !important;
     align-items: center;
-    justify-content: center;
-    width: 38px;
+    gap: 0.4rem;
+    padding: 0.45rem 0.85rem;
     height: 38px;
-    margin-right: 0.6rem;
-    border: none;
-    border-radius: 8px;
-    background: rgba(255, 255, 255, 0.15);
-    color: white;
-    font-size: 1.1rem;
+    margin-right: 0.5rem;
+    border: 2px solid rgba(255, 255, 255, 0.6);
+    border-radius: 20px;
+    background: #27ae60;
+    color: #fff;
+    font-size: 0.95rem;
+    font-weight: 600;
     cursor: pointer;
-    transition: background 0.2s, transform 0.25s;
+    transition: background 0.2s, transform 0.2s, border-color 0.2s;
     flex-shrink: 0;
+    white-space: nowrap;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+    z-index: 10;
 }
 .sidebar-toggle-btn:hover {
-    background: rgba(255, 255, 255, 0.28);
+    background: #219a52;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.35);
 }
-/* Rotate icon when sidebar is collapsed */
+.sidebar-toggle-btn i {
+    font-size: 1rem;
+    transition: transform 0.3s ease;
+}
+.sidebar-toggle-label {
+    font-size: 0.85rem;
+    letter-spacing: 0.03em;
+}
+
+/* Icon flips when sidebar is collapsed */
 body.sidebar-collapsed .sidebar-toggle-btn i {
     transform: scaleX(-1);
+}
+/* Accent ring when collapsed to signal state */
+body.sidebar-collapsed .sidebar-toggle-btn {
+    background: #1e8449;
+    border-color: #a9dfbf;
 }
 
 /* ---- Sidebar: collapsed state (desktop/tablet only) ---- */
 body.sidebar-collapsed .sidebar {
-    width: 0;
-    min-width: 0;
-    padding: 0;
-    overflow: hidden;
-    border-right: none;
-    /* smooth slide */
-    transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1),
-                padding 0.3s,
-                min-width 0.3s;
+    width: 0 !important;
+    min-width: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    border-right: none !important;
 }
 
-/* Sidebar expanded (default) transition */
+/* Smooth sidebar slide transition */
 .sidebar {
     transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1),
-                padding 0.3s,
-                min-width 0.3s;
+                padding 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+                min-width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-/* Content area fills full width when sidebar collapses */
-body.sidebar-collapsed .content-area {
-    max-width: 100%;
-    transition: max-width 0.3s;
+/* Content area expands smoothly when sidebar collapses */
+.content-area {
+    transition: flex 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-/* Thin icon-rail when collapsed on tablet - keep a 52px strip with icons */
-@media (min-width: 769px) {
-    body.sidebar-collapsed .sidebar {
-        width: 0;
-        padding: 0;
-    }
-}
-
-/* On mobile the toggle button is redundant (overlay menu button handles it),
-   so hide it on mobile and keep the existing mobile-menu-btn. */
+/* On mobile, hide the desktop toggle — mobile uses the hamburger overlay */
 @media (max-width: 768px) {
     .sidebar-toggle-btn {
-        display: none;
+        display: none !important;
     }
 }
 
-/* Dark-mode toggle button */
+/* Dark-mode adjustments */
 body.dark-mode .sidebar-toggle-btn {
-    background: rgba(255, 255, 255, 0.1);
-    color: #d1fae5;
+    background: #196f3d;
+    border-color: #58d68d;
+    color: #d5f5e3;
 }
 body.dark-mode .sidebar-toggle-btn:hover {
-    background: rgba(255, 255, 255, 0.2);
+    background: #1a7a42;
+}
+
+
+/* ============================================================
+   Main-nav overflow fix: ensure toggle button is always visible
+   ============================================================ */
+.main-nav {
+    overflow: visible;
+    flex-wrap: nowrap;
+}
+/* On smaller desktops where nav links crowd, allow the nav to scroll */
+@media (min-width: 769px) and (max-width: 1200px) {
+    .main-nav {
+        gap: 6px;
+    }
+    .sidebar-toggle-btn {
+        order: -1; /* Always first in flex */
+    }
 }
