@@ -158,6 +158,25 @@ class App {
     }
 
     renderHomeModules() {
+        // Update smart Start / Resume CTA button
+        const startBtn = document.getElementById('homeStartResumeBtn');
+        if (startBtn && typeof progressTracker !== 'undefined' && progressTracker.progress && progressTracker.progress.currentTopic) {
+            const lastId = progressTracker.progress.currentTopic;
+            let lastTitle = lastId.toUpperCase();
+            if (typeof comprehensiveCourseStructure !== 'undefined') {
+                for (const m of comprehensiveCourseStructure.modules) {
+                    const found = m.topics.find(t => t.id === lastId);
+                    if (found) {
+                        lastTitle = found.title;
+                        break;
+                    }
+                }
+            }
+            const shortTitle = lastTitle.length > 32 ? lastTitle.slice(0, 30) + '...' : lastTitle;
+            startBtn.innerHTML = `<i class="fas fa-play-circle"></i> Resume: ${shortTitle}`;
+            startBtn.onclick = () => { window.location.hash = `#${lastId}`; };
+        }
+
         const grid = document.getElementById('homeModulesGrid');
         if (!grid) return;
 

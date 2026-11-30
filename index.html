@@ -260,42 +260,203 @@
                 <!-- Welcome Screen -->
                 <div id="welcomeScreen" class="welcome-screen">
                     <div class="hero">
-                        <div class="logo-icon-wrapper hero-icon">
-                            <i class="fas fa-seedling"></i>
+                        <div class="home-hero-badge">
+                            <i class="fas fa-university"></i> REVA University &times; UAS GKVK &bull; Student AI/ML Launchpad
                         </div>
                         <h1>Welcome to AI/ML in Agriculture</h1>
-                        <p class="subtitle">Transform farming with artificial intelligence and machine learning</p>
-                        <div class="features">
-                            <div class="feature-card">
-                                <i class="fas fa-book-open"></i>
-                                <h3>100+ Interactive Topics</h3>
-                                <p>Comprehensive modules covering AI/ML fundamentals to capstone projects</p>
+                        <p class="subtitle">Learn Python, Machine Learning, and Research-Grade Agricultural AI &mdash; from farm analogies to IEEE conference publications</p>
+
+                        <!-- Primary Quick-Start Actions -->
+                        <div class="home-cta-row">
+                            <button id="homeStartResumeBtn" class="home-cta-primary" onclick="window.location.hash='#m1-t1'">
+                                <i class="fas fa-play-circle"></i> Start Learning (Module 1)
+                            </button>
+                            <a href="#module-5" class="home-cta-secondary">
+                                <i class="fas fa-award" style="color:#1e40af;"></i> 71 IEEE Capstone Projects
+                            </a>
+                            <a href="#module-4" class="home-cta-secondary">
+                                <i class="fas fa-microscope" style="color:#6d28d9;"></i> Research &amp; Paper Guide
+                            </a>
+                        </div>
+
+                        <!-- At-a-Glance Platform Stats -->
+                        <div class="home-stats-strip">
+                            <span class="home-stat-pill"><i class="fas fa-layer-group"></i> 5 Structured Modules</span>
+                            <span class="home-stat-pill"><i class="fas fa-book-open"></i> 150+ Colab-Ready Handouts</span>
+                            <span class="home-stat-pill"><i class="fas fa-file-alt"></i> 71 IEEE Paper &amp; Budget Dossiers</span>
+                            <span class="home-stat-pill"><i class="fas fa-headphones"></i> 18 Audio Lessons (EN &amp; &#3221;&#3240;&#3277;&#3240;&#3233;)</span>
+                            <span class="home-stat-pill"><i class="fas fa-fire"></i> 280+ Exam, Seminar &amp; Report Topics</span>
+                        </div>
+
+                        <!-- Interactive USP Showcase -->
+                        <div class="usp-section">
+                            <div class="usp-section-header">
+                                <h2><i class="fas fa-sparkles" style="color:#16a34a;"></i> What Makes This Platform Unique</h2>
+                                <p>Every tool you need to learn AI, ace university exams, build capstones, and publish IEEE papers &mdash; click any card to jump right in</p>
                             </div>
-                            <div class="feature-card">
-                                <i class="fas fa-code"></i>
-                                <h3>Comprehensive Handouts</h3>
-                                <p>All-in-one learning materials with code demos, activities, and assessments</p>
+
+                            <div class="usp-grid">
+                                <!-- USP 1: 71 IEEE Capstone Projects -->
+                                <div class="usp-card">
+                                    <div>
+                                        <div class="usp-card-top">
+                                            <div class="usp-icon" style="background:#dbeafe; color:#1e40af;"><i class="fas fa-award"></i></div>
+                                            <span class="usp-tag">Capstone + IEEE</span>
+                                        </div>
+                                        <h3>71 IEEE-Ready Projects</h3>
+                                        <p>Every Module 5 project includes a 10-part Research Dossier, INR Budget, 12-Week Gantt Chart, and section-by-section IEEEtran paper guide.</p>
+                                    </div>
+                                    <div class="usp-actions">
+                                        <a href="#module-5" class="usp-link-btn"><i class="fas fa-rocket"></i> Browse 71 Projects</a>
+                                    </div>
+                                </div>
+
+                                <!-- USP 2: Research Perspective in Module 4 -->
+                                <div class="usp-card">
+                                    <div>
+                                        <div class="usp-card-top">
+                                            <div class="usp-icon" style="background:#ede9fe; color:#6d28d9;"><i class="fas fa-microscope"></i></div>
+                                            <span class="usp-tag">Research Rigor</span>
+                                        </div>
+                                        <h3>Research &amp; Viva Defense Lens</h3>
+                                        <p>All 25 Module 4 topics teach hypothesis framing, leakage-free validation, statistical tests, and how to defend against IEEE reviewer objections.</p>
+                                    </div>
+                                    <div class="usp-actions">
+                                        <a href="#module-4" class="usp-link-btn"><i class="fas fa-compass"></i> Explore Module 4</a>
+                                    </div>
+                                </div>
+
+                                <!-- USP 3: Farm Analogies & Colab Code -->
+                                <div class="usp-card">
+                                    <div>
+                                        <div class="usp-card-top">
+                                            <div class="usp-icon" style="background:#dcfce7; color:#15803d;"><i class="fas fa-tractor"></i></div>
+                                            <span class="usp-tag">Learn by Doing</span>
+                                        </div>
+                                        <h3>Farm Analogies + Colab Code</h3>
+                                        <p>Complex AI/ML topics explained with Karnataka farm dilemmas, Input-Process-Output models, and copy-ready Google Colab Python scripts.</p>
+                                    </div>
+                                    <div class="usp-actions">
+                                        <a href="#m1-t1" class="usp-link-btn"><i class="fas fa-code"></i> Start Module 1</a>
+                                    </div>
+                                </div>
+
+                                <!-- USP 4: Bilingual Audio Learning Hubs -->
+                                <div class="usp-card">
+                                    <div>
+                                        <div class="usp-card-top">
+                                            <div class="usp-icon" style="background:#fef3c7; color:#b45309;"><i class="fas fa-headphones-alt"></i></div>
+                                            <span class="usp-tag">EN &amp; Kannada</span>
+                                        </div>
+                                        <h3>Learn by Watching &amp; Audio</h3>
+                                        <p>18 engaging NotebookLM audio lessons in English plus dedicated Kannada (&#3221;&#3240;&#3277;&#3240;&#3233;) audio lessons for effortless conceptual revision.</p>
+                                    </div>
+                                    <div class="usp-actions">
+                                        <a href="learning-hub.html" class="usp-link-btn"><i class="fas fa-video"></i> English Hub</a>
+                                        <a href="kannada-learning-hub.html" class="usp-link-btn"><i class="fas fa-language"></i> &#3221;&#3240;&#3277;&#3240;&#3233; Hub</a>
+                                    </div>
+                                </div>
+
+                                <!-- USP 5: HOT Question Bank & Quiz Hub -->
+                                <div class="usp-card">
+                                    <div>
+                                        <div class="usp-card-top">
+                                            <div class="usp-icon" style="background:#fee2e2; color:#b91c1c;"><i class="fas fa-fire"></i></div>
+                                            <span class="usp-tag">Exam Prep</span>
+                                        </div>
+                                        <h3>HOT Question Bank &amp; Quizzes</h3>
+                                        <p>10-mark Higher Order Thinking descriptive answers with marking schemes, 11 topic quizzes, and a comprehensive Final Assessment.</p>
+                                    </div>
+                                    <div class="usp-actions">
+                                        <a href="javascript:void(0)" onclick="toggleQuestionBankSection()" class="usp-link-btn"><i class="fas fa-fire"></i> Question Bank</a>
+                                        <a href="quiz-hub.html" class="usp-link-btn"><i class="fas fa-brain"></i> Quiz Hub</a>
+                                    </div>
+                                </div>
+
+                                <!-- USP 6: Assignment, Seminar & Report Banks -->
+                                <div class="usp-card">
+                                    <div>
+                                        <div class="usp-card-top">
+                                            <div class="usp-icon" style="background:#fce7f3; color:#be185d;"><i class="fas fa-tasks"></i></div>
+                                            <span class="usp-tag">210 Topics</span>
+                                        </div>
+                                        <h3>Assignments, Seminars &amp; Reports</h3>
+                                        <p>Pick from 70 Assignment topics, 70 trendy Seminar topics, and 70 Report topics (with 20 FAQs each) ready for academic submission.</p>
+                                    </div>
+                                    <div class="usp-actions">
+                                        <a href="javascript:void(0)" onclick="toggleAssignmentSection()" class="usp-link-btn">Assignments</a>
+                                        <a href="javascript:void(0)" onclick="toggleSeminarSection()" class="usp-link-btn">Seminars</a>
+                                        <a href="javascript:void(0)" onclick="toggleReportSection()" class="usp-link-btn">Reports</a>
+                                    </div>
+                                </div>
+
+                                <!-- USP 7: Interactive AI Labs -->
+                                <div class="usp-card">
+                                    <div>
+                                        <div class="usp-card-top">
+                                            <div class="usp-icon" style="background:#f3e8ff; color:#7c3aed;"><i class="fas fa-flask"></i></div>
+                                            <span class="usp-tag">Hands-On Labs</span>
+                                        </div>
+                                        <h3>AI Kitchen &amp; Tuning Lab</h3>
+                                        <p>Experiment interactively with our CNN-SVM classifier in the AI Kitchen and visualize ML model tuning in the Hyperparameter Lab.</p>
+                                    </div>
+                                    <div class="usp-actions">
+                                        <a href="https://cnn-svm.vercel.app/" target="_blank" class="usp-link-btn"><i class="fas fa-utensils"></i> AI Kitchen</a>
+                                        <a href="hyperparameter-lab.html" class="usp-link-btn"><i class="fas fa-sliders-h"></i> Tuning Lab</a>
+                                    </div>
+                                </div>
+
+                                <!-- USP 8: Research, LaTeX & GitHub -->
+                                <div class="usp-card">
+                                    <div>
+                                        <div class="usp-card-top">
+                                            <div class="usp-icon" style="background:#e0f2fe; color:#0369a1;"><i class="fas fa-file-invoice"></i></div>
+                                            <span class="usp-tag">Publication Kit</span>
+                                        </div>
+                                        <h3>Research, LaTeX &amp; GitHub Kit</h3>
+                                        <p>Access curated agricultural AI studies, master LaTeX paper formatting, and follow our step-by-step GitHub workflow guide.</p>
+                                    </div>
+                                    <div class="usp-actions">
+                                        <a href="https://sr-tau-nine.vercel.app/" target="_blank" class="usp-link-btn">Research</a>
+                                        <a href="https://latex-alpha-three.vercel.app/" target="_blank" class="usp-link-btn">LaTeX</a>
+                                        <a href="github-guide.html" target="_blank" class="usp-link-btn">GitHub</a>
+                                    </div>
+                                </div>
                             </div>
-                            <div class="feature-card">
-                                <i class="fas fa-chart-line"></i>
-                                <h3>Progress Tracking</h3>
-                                <p>Track your learning journey with visual progress indicators</p>
+                        </div>
+
+                        <!-- First-Time Student 4-Step Roadmap -->
+                        <div class="student-roadmap">
+                            <h3><i class="fas fa-route"></i> New Here? Follow This 4-Step Student Journey</h3>
+                            <div class="roadmap-steps">
+                                <a href="#m1-t1" class="roadmap-step">
+                                    <span class="roadmap-num">Step 1</span>
+                                    <strong>Build Foundations (M1&ndash;M3)</strong>
+                                    <span>Master Python, Data Science &amp; ML algorithms through farm analogies and Colab code.</span>
+                                </a>
+                                <a href="quiz-hub.html" class="roadmap-step">
+                                    <span class="roadmap-num">Step 2</span>
+                                    <strong>Practice &amp; Self-Test</strong>
+                                    <span>Use Quiz Hub, Audio Hubs, and the 10-mark HOT Question Bank to solidify concepts.</span>
+                                </a>
+                                <a href="#module-4" class="roadmap-step">
+                                    <span class="roadmap-num">Step 3</span>
+                                    <strong>Adopt Research Rigor (M4)</strong>
+                                    <span>Learn hypothesis design, leakage-free validation, ablations, and viva defense.</span>
+                                </a>
+                                <a href="#module-5" class="roadmap-step">
+                                    <span class="roadmap-num">Step 4</span>
+                                    <strong>Build &amp; Publish (M5)</strong>
+                                    <span>Pick 1 of 71 Capstone Projects with its Budget, Gantt Chart &amp; IEEE Paper Blueprint.</span>
+                                </a>
                             </div>
-                            <div class="feature-card">
-                                <i class="fas fa-video"></i>
-                                <h3>Learn by Watching</h3>
-                                <p>18 audio lessons covering Python, ML fundamentals, and deep learning</p>
-                            </div>
-                            <div class="feature-card">
-                                <i class="fas fa-brain"></i>
-                                <h3>Quiz Hub</h3>
-                                <p>11 topic-based quizzes to test your knowledge across all modules</p>
-                            </div>
-                            <div class="feature-card">
-                                <i class="fas fa-graduation-cap"></i>
-                                <h3>Assessments</h3>
-                                <p>Quizzes and activities to reinforce your learning</p>
-                            </div>
+                        </div>
+
+                        <!-- Course Modules Quick Directory -->
+                        <div id="homeModulesSection" class="home-modules-section">
+                            <h2><i class="fas fa-compass" style="color:#16a34a;"></i> Course Modules &amp; Quick Jump</h2>
+                            <p class="home-modules-subtitle">Jump directly to any module overview or start its first topic</p>
+                            <div id="homeModulesGrid" class="home-modules-grid"></div>
                         </div>
 
                         <!-- Learning Hub Quick Access -->
@@ -614,19 +775,6 @@
                                     <i class="fab fa-github"></i> GitHub Guide
                                 </a>
                             </div>
-                        </div>
-
-                        <!-- Course Modules Quick Directory -->
-                        <div id="homeModulesSection" class="home-modules-section">
-                            <h2><i class="fas fa-compass" style="color:#16a34a;"></i> Course Modules &amp; Quick Jump</h2>
-                            <p class="home-modules-subtitle">Jump directly to any module overview or start its first topic</p>
-                            <div id="homeModulesGrid" class="home-modules-grid"></div>
-                        </div>
-
-                        <div class="hero-actions">
-                            <button class="cta-button btn-pulse" onclick="window.location.hash='#m1-t1'">
-                                Start Learning <i class="fas fa-arrow-right"></i>
-                            </button>
                         </div>
 
                     </div>
