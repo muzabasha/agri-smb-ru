@@ -737,3 +737,34 @@ body.dark-mode .student-roadmap h3 {
 body.dark-mode .roadmap-step {
     border-color: #334155;
 }
+
+
+/* ============================================================
+   Presentation Lab — compact link style
+   ============================================================ */
+.plab-link {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.4rem 0.75rem;
+    border-radius: 8px;
+    background: #f5f3ff;
+    color: #6d28d9;
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background 0.2s, color 0.2s, transform 0.15s;
+}
+.plab-link:hover {
+    background: #7c3aed;
+    color: #fff;
+    transform: translateX(3px);
+}
+body.dark-mode .plab-link {
+    background: #2e1e5e;
+    color: #c4b5fd;
+}
+body.dark-mode .plab-link:hover {
+    background: #7c3aed;
+    color: #fff;
+}
