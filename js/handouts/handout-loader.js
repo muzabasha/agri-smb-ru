@@ -120,6 +120,11 @@ const HandoutLoader = {
         const handout = this.handouts[topicId];
         if (handout) {
             console.log(`[HandoutLoader] Found handout for ${topicId}`);
+            if (topicId.startsWith('m4-')) {
+                let extra = '';
+                if (typeof renderM4ResearchGuide === 'function') extra += renderM4ResearchGuide(topicId);
+                return handout + extra;
+            }
             if (topicId.startsWith('m5-')) {
                 let extra = '';
                 if (typeof renderM5ProjectDossier === 'function') extra += renderM5ProjectDossier(topicId);

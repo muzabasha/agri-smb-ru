@@ -446,3 +446,109 @@ body.dark-mode .m5-gantt-table td {
 body.dark-mode .m5-gantt-table td.task-col {
     color: #f1f5f9;
 }
+
+/* Module 4: Research Perspective & IEEE Publication Lens Styles */
+.m5-guide-card.m4-research-card {
+    border-top: 5px solid #6d28d9;
+    background: linear-gradient(180deg, #f5f3ff 0%, #ffffff 120px);
+}
+
+.m4-badge-research {
+    background: #ede9fe;
+    color: #5b21b6;
+    border: 1px solid #ddd6fe;
+}
+
+.m4-research-banner {
+    background: #f5f3ff;
+    border-left: 4px solid #7c3aed;
+    padding: 0.95rem 1.15rem;
+    border-radius: 8px;
+    margin-bottom: 1.25rem;
+}
+
+.m4-research-banner .label {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #5b21b6;
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+}
+
+.m4-research-banner .focus-text {
+    font-size: 0.98rem;
+    color: #1e293b;
+    line-height: 1.55;
+}
+
+.m4-trap-box {
+    background: #fffbeb;
+    border-color: #fde68a;
+}
+
+.m4-research-checklist {
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    border-radius: 8px;
+    padding: 1rem 1.2rem;
+    margin-top: 0.5rem;
+}
+
+.m4-research-checklist h4 {
+    margin: 0 0 0.6rem 0;
+    color: #166534;
+    font-size: 0.98rem;
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+}
+
+.m4-research-checklist ul {
+    margin: 0;
+    padding-left: 1.25rem;
+    color: #14532d;
+    line-height: 1.6;
+    font-size: 0.92rem;
+}
+
+body.dark-mode .m5-guide-card.m4-research-card {
+    background: linear-gradient(180deg, #2e1065 0%, #1e293b 120px);
+}
+
+body.dark-mode .m4-badge-research {
+    background: #3b0764;
+    color: #ddd6fe;
+    border-color: #6d28d9;
+}
+
+body.dark-mode .m4-research-banner {
+    background: #1e1b4b;
+    border-left-color: #8b5cf6;
+}
+
+body.dark-mode .m4-research-banner .label {
+    color: #c4b5fd;
+}
+
+body.dark-mode .m4-research-banner .focus-text {
+    color: #e2e8f0;
+}
+
+body.dark-mode .m4-trap-box {
+    background: #451a03;
+    border-color: #92400e;
+}
+
+body.dark-mode .m4-research-checklist {
+    background: #052e16;
+    border-color: #166534;
+}
+
+body.dark-mode .m4-research-checklist h4 {
+    color: #86efac;
+}
+
+body.dark-mode .m4-research-checklist ul {
+    color: #bbf7d0;
+}
