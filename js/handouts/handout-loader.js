@@ -120,6 +120,9 @@ const HandoutLoader = {
         const handout = this.handouts[topicId];
         if (handout) {
             console.log(`[HandoutLoader] Found handout for ${topicId}`);
+            if (topicId.startsWith('m5-') && typeof renderM5IEEEGuide === 'function') {
+                return handout + renderM5IEEEGuide(topicId);
+            }
             return handout;
         }
         console.log(`[HandoutLoader] No handout for ${topicId}, using placeholder`);
