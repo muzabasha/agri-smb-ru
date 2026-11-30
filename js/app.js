@@ -24,6 +24,9 @@ class App {
         // Setup Mobile Menu
         this.setupMobileMenu();
 
+        // Setup Sidebar Toggle (desktop/tablet)
+        this.setupSidebarToggle();
+
         // Setup Back-to-Top button
         this.setupBackToTop();
 
@@ -318,7 +321,29 @@ class App {
         });
     }
 
-    setupBackToTop() {
+    setupSidebarToggle() {
+        const btn = document.getElementById('sidebarToggleBtn');
+        if (!btn) return;
+
+        // Restore saved collapse state from previous session
+        const saved = localStorage.getItem('agri-sidebar-collapsed');
+        if (saved === 'true') {
+            document.body.classList.add('sidebar-collapsed');
+        }
+
+        btn.addEventListener('click', () => {
+            const isCollapsed = document.body.classList.toggle('sidebar-collapsed');
+            localStorage.setItem('agri-sidebar-collapsed', isCollapsed);
+            btn.title = isCollapsed ? 'Expand Navigation' : 'Collapse Navigation';
+        });
+
+        // Set initial tooltip label
+        btn.title = document.body.classList.contains('sidebar-collapsed')
+            ? 'Expand Navigation'
+            : 'Collapse Navigation';
+    }
+
+        setupBackToTop() {
         const btn = document.getElementById('backToTopBtn');
         if (!btn) return;
         window.addEventListener('scroll', () => {
